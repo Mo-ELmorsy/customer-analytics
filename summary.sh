@@ -1,11 +1,14 @@
 #!/bin/bash
 
-echo "Starting..."
+echo "Starting pipeline..."
 
 python ingest.py dataset.csv
-python preprocess.py
-python analytics.py
-python visualize.py
-python cluster.py
+
+echo "Saving results..."
+
+mkdir -p results
+cp *.csv results/
+cp *.txt results/
+cp *.png results/
 
 echo "Done"

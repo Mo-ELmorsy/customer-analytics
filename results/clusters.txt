@@ -1,0 +1,3 @@
+Cluster 0: 87 samples
+Cluster 2: 67 samples
+Cluster 1: 46 samples

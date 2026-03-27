@@ -1,5 +1,0 @@
-Cluster
-0    75
-1    65
-2    60
-Name: count, dtype: int64

@@ -1,18 +1,31 @@
-import pandas as pd
 import matplotlib
-matplotlib.use('Agg')  # مهم جدًا داخل Docker
+matplotlib.use('Agg')
+
 import matplotlib.pyplot as plt
+import seaborn as sns
+import pandas as pd
+import os
 
 df = pd.read_csv("data_preprocessed.csv")
 
+# Create one figure
+plt.figure(figsize=(10, 6))
+
 # Histogram
+plt.subplot(1, 2, 1)
 df["PC1"].hist()
-plt.savefig("hist.png")
-plt.clf()
+plt.title("Histogram PC1")
 
-# Scatter
-plt.scatter(df["PC1"], df["PC2"])
-plt.savefig("scatter.png")
-plt.clf()
+# Heatmap
+plt.subplot(1, 2, 2)
+sns.heatmap(df[["PC1", "PC2"]].corr(), annot=True)
+plt.title("Correlation Heatmap")
 
-print("Plots done")
+# Save ONE required file
+plt.tight_layout()
+plt.savefig("summary_plot.png")
+
+print("Plots saved")
+
+# Call next step
+os.system("python cluster.py data_preprocessed.csv")
